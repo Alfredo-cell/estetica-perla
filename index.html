@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estética Perla – Elegancia que resalta tu esencia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0f;
+      --black-soft: #12101a;
+      --dark-lila: #1e1628;
+      --purple: #6b3fa0;
+      --lila: #a67fd4;
+      --white: #f8f6ff;
+      --white-dim: rgba(248,246,255,0.55);
+      --muted: rgba(248,246,255,0.32);
+    }
+    html, body {
+      width: 100%; height: 100%;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      background: var(--black);
+      color: var(--white);
+    }
+    .shell {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      overflow: hidden;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      background: rgba(10,10,15,0.97);
+      border-bottom: 1px solid rgba(166,127,212,0.18);
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--lila); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--lila); }
+    .nav-burger { display: none; background: none; border: none; color: var(--white); font-size: 1.3rem; cursor: pointer; }
+    .main {
+      display: grid;
+      grid-template-columns: 28% 1fr 22%;
+      grid-template-rows: 1fr 1fr;
+      height: 100%;
+      gap: 1px;
+      background: rgba(166,127,212,0.1);
+      overflow: hidden;
+    }
+    .panel-hero {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 1.8rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 30%, rgba(107,63,160,0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--lila);
+      margin-bottom: 0.9rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 2.8vw, 3rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 0.9rem;
+    }
+    .hero-title em { font-style: italic; color: var(--lila); }
+    .hero-tagline {
+      font-size: 0.68rem;
+      color: var(--white-dim);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      max-width: 240px;
+    }
+    .hero-deco {
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem;
+      font-weight: 300;
+      color: rgba(166,127,212,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid var(--lila);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s;
+      width: fit-content;
+      cursor: pointer;
+    }
+    .btn-wa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--purple), var(--lila));
+      transform: translateX(-102%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+      z-index: 0;
+    }
+    .btn-wa:hover::before { transform: translateX(0); }
+    .btn-wa svg, .btn-wa span { position: relative; z-index: 1; }
+    .panel-gallery {
+      grid-column: 2;
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(166,127,212,0.1);
+      overflow: hidden;
+    }
+    .gimg { overflow: hidden; }
+    .gimg img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s;
+    }
+    .gimg:hover img { transform: scale(1.06); }
+    .panel-services {
+      grid-column: 2;
+      grid-row: 2;
+      background: var(--black-soft);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s-label {
+      font-size: 0.52rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--lila);
+      margin-bottom: 0.4rem;
+    }
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 1.4vw, 1.3rem);
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .s-title em { font-style: italic; color: var(--lila); }
+    .services-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(166,127,212,0.12);
+    }
+    .svc {
+      background: var(--black);
+      padding: 0.8rem 0.7rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .svc::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--purple), var(--lila));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+    .svc:hover { background: var(--dark-lila); }
+    .svc:hover::after { transform: scaleX(1); }
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(166,127,212,0.2);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .svc-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .svc-desc { font-size: 0.6rem; color: var(--muted); line-height: 1.5; }
+    .panel-location {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      background: var(--dark-lila);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.4rem;
+      gap: 1rem;
+      border-left: 1px solid rgba(166,127,212,0.12);
+      overflow: hidden;
+    }
+    .loc-label {
+      font-size: 0.52rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--lila);
+    }
+    .loc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+    }
+    .loc-title em { font-style: italic; color: var(--lila); }
+    .loc-map {
+      width: 100%;
+      height: 130px;
+      border: 1px solid rgba(166,127,212,0.2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .loc-map iframe { width: 100%; height: 100%; border: none; }
+    .gem-divider { display: flex; align-items: center; gap: 8px; }
+    .gem-line { flex: 1; height: 1px; background: rgba(166,127,212,0.2); }
+    .gem { width: 5px; height: 5px; background: var(--lila); transform: rotate(45deg); flex-shrink: 0; }
+    .loc-info { display: flex; flex-direction: column; gap: 0.7rem; }
+    .loc-item { display: flex; flex-direction: column; gap: 2px; }
+    .loc-item-label {
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lila);
+    }
+    .loc-item-val { font-size: 0.68rem; color: var(--white-dim); line-height: 1.5; }
+    .loc-note { font-size: 0.58rem; color: rgba(166,127,212,0.6); margin-top: 4px; display: block; font-style: italic; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) and (min-width: 901px) {
+      .main { grid-template-columns: 26% 1fr 24%; }
+      .hero-title { font-size: clamp(1.5rem, 2.5vw, 2.4rem); }
+    }
+    @media (max-width: 900px) and (min-width: 601px) {
+      .shell { height: auto; overflow: auto; }
+      body { overflow: auto; }
+      .main { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; height: auto; }
+      .panel-hero { grid-column: 1 / 3; grid-row: 1; min-height: 42vw; padding: 2rem; }
+      .panel-gallery { grid-column: 1 / 3; grid-row: 2; height: 36vw; }
+      .panel-services { grid-column: 1; grid-row: 3; }
+      .services-row { grid-template-columns: 1fr 1fr; }
+      .panel-location { grid-column: 2; grid-row: 3; border-left: 1px solid rgba(166,127,212,0.12); }
+      .loc-map { height: 110px; }
+      .nav-links { display: none; }
+      .nav-burger { display: block; }
+    }
+    @media (max-width: 600px) {
+      .shell { height: auto; overflow: auto; }
+      body { overflow: auto; }
+      .main { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; height: auto; }
+      .panel-hero { grid-column: 1; grid-row: 1; min-height: 70vw; padding: 2rem 1.5rem; }
+      .hero-title { font-size: clamp(2rem, 9vw, 3rem); }
+      .hero-tagline { max-width: 100%; }
+      .panel-gallery { grid-column: 1; grid-row: 2; height: 55vw; }
+      .panel-services { grid-column: 1; grid-row: 3; padding: 1.2rem; }
+      .services-row { grid-template-columns: 1fr 1fr; }
+      .panel-location { grid-column: 1; grid-row: 4; border-left: none; border-top: 1px solid rgba(166,127,212,0.12); padding: 1.5rem 1.2rem; }
+      .loc-map { height: 160px; }
+      .nav-links { display: none; }
+      .nav-burger { display: block; }
+    }
+    @media (max-width: 380px) {
+      .services-row { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2rem; }
+      .panel-gallery { height: 65vw; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <nav>
+    <div class="nav-logo">Estética<span> Perla</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Servicios</a></li>
+      <li><a href="#">Galería</a></li>
+      <li><a href="#">Ubicación</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menú">&#9776;</button>
+  </nav>
+
+  <div class="main">
+
+    <div class="panel-hero">
+      <span class="hero-label">Estetica de Belleza · Hermosillo</span>
+      <h1 class="hero-title">Elegancia<br>que resalta<br><em>tu esencia</em></h1>
+      <p class="hero-tagline">Cortes, color y tratamientos para quienes quieren verse extraordinarios.</p>
+      <a class="btn-wa"
+         href="https://wa.me/526623634811?text=Hola,%20me%20gustar%C3%ADa%20agendar%20una%20cita"
+         target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M11.998 0C5.374 0 0 5.373 0 11.998c0 2.117.554 4.1 1.522 5.822L.057 23.882a.5.5 0 00.611.61l6.109-1.499A11.943 11.943 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 11.998 0zm.002 21.818a9.802 9.802 0 01-5.001-1.37l-.36-.213-3.624.889.92-3.51-.235-.375A9.79 9.79 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818S17.43 21.818 12 21.818z"/>
+        </svg>
+        <span>Agendar por WhatsApp</span>
+      </a>
+      <div class="hero-deco">EP</div>
+    </div>
+
+    <div class="panel-gallery">
+      <div class="gimg"><img src="img/foto1.png" alt="Rayitos castaño" /></div>
+      <div class="gimg"><img src="img/foto2.png" alt="Tinte morado" /></div>
+      <div class="gimg"><img src="img/foto3.png" alt="Corte con color" /></div>
+    </div>
+
+    <div class="panel-services">
+      <p class="s-label">Nuestros servicios</p>
+      <h2 class="s-title">Lo que hacemos <em>por ti</em></h2>
+      <div class="services-row">
+        <div class="svc">
+          <span class="svc-num">01</span>
+          <div class="svc-name">Cortes</div>
+          <p class="svc-desc">Personalizado hombre y mujer.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">02</span>
+          <div class="svc-name">Tintes</div>
+          <p class="svc-desc">Coloración profesional premium.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">03</span>
+          <div class="svc-name">Base cabello</div>
+          <p class="svc-desc">Alisado y pelo chino sedoso.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">04</span>
+          <div class="svc-name">Rayitos</div>
+          <p class="svc-desc">Mechas con técnica precisa.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-location">
+      <div>
+        <p class="loc-label">Encuéntranos</p>
+        <h2 class="loc-title">Visítanos en <em>Hermosillo</em></h2>
+      </div>
+      <div class="loc-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d904.08!2d-110.96794!3d29.07314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86ce84b2a5e89c5b%3A0x1!2sAv.+Dr.+Alberto+G.+Noriega+107a%2C+Centro%2C+83000+Hermosillo%2C+Son.!5e0!3m2!1ses!2smx!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="gem-divider">
+        <div class="gem-line"></div><div class="gem"></div><div class="gem-line"></div>
+      </div>
+      <div class="loc-info">
+        <div class="loc-item">
+          <span class="loc-item-label">Dirección</span>
+          <span class="loc-item-val">Av. Dr. Alberto G. Noriega 107a,<br>Centro, 83000 Hermosillo, Son.</span>
+        </div>
+        <div class="loc-item">
+          <span class="loc-item-label">Horario</span>
+          <span class="loc-item-val">
+            Lun – Sáb · 9:00 am – 5:00 pm<br>
+            Dom · 9:00 am – 2:00 pm
+            <span class="loc-note">Respondemos WhatsApp solo en estos horarios</span>
+          </span>
+        </div>
+        <div class="loc-item">
+          <span class="loc-item-label">WhatsApp</span>
+          <span class="loc-item-val">+52 662 363 4811</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
